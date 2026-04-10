@@ -48,14 +48,13 @@
             padding-bottom: 15px;
         }
 
-        .quiz-form {
-            display: block;
-        }
-
         .question-group {
             margin-bottom: 25px;
-            padding-bottom: 15px;
+            padding: 15px;
+            border: 2px solid transparent;
             border-bottom: 1px solid #eee;
+            border-radius: 10px;
+            transition: all 0.3s;
         }
 
         .question-title {
@@ -82,11 +81,6 @@
             margin-bottom: 10px;
             border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
-        }
-
-        .options label:hover {
-            background-color: #f0f0f0;
         }
 
         .options input[type="radio"] {
@@ -94,13 +88,6 @@
             transform: scale(1.2);
         }
 
-        /* 隱藏預設的 radio 樣式 */
-        .options input[type="radio"]:checked + span {
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        /* 選中時的 label 樣式 */
         .options label.checked {
             border-color: var(--primary-color);
             background-color: #e9f2fa;
@@ -117,23 +104,12 @@
             font-weight: bold;
             border-radius: 10px;
             cursor: pointer;
-            transition: background-color 0.2s;
+            margin-top: 20px;
         }
 
-        .submit-btn:hover {
-            background-color: #004494;
-        }
-
-        /* 成功畫面樣式 */
         #result-screen {
             display: none;
             text-align: center;
-        }
-
-        .success-icon {
-            font-size: 5rem;
-            color: var(--success-color);
-            margin-bottom: 10px;
         }
 
         .success-box {
@@ -146,175 +122,152 @@
         }
 
         .serial-number {
-            font-family: 'Courier New', Courier, monospace;
             font-size: 1.8rem;
             font-weight: bold;
-            color: #155724;
-            letter-spacing: 2px;
             background: #fff;
             padding: 10px;
             border-radius: 5px;
             margin: 15px 0;
             display: inline-block;
-        }
-
-        .timestamp {
-            font-size: 0.8rem;
-            color: #666;
-            margin-top: 10px;
+            border: 1px dashed #155724;
         }
 
         .error-message {
             color: var(--error-color);
+            background: #f8d7da;
+            padding: 10px;
+            border-radius: 5px;
             text-align: center;
             font-weight: bold;
             display: none;
-            margin-top: 15px;
+            margin-bottom: 20px;
         }
-
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>115年所得稅、營業稅、地方稅講習會</h1>
-    <h2>土地稅簡介與節稅要領 - 課後測驗</h2>
-
     <div id="quiz-screen">
+        <h1>115年土地稅講習會</h1>
+        <h2>課後測驗題目</h2>
+        
+        <div class="error-message" id="error-msg">⚠️ 尚未完成所有題目，或有答案錯誤喔！</div>
+
         <form id="quiz-form">
-            
             <div class="question-group" data-correct="1">
                 <div class="question-title">第一題：地價稅單知多少</div>
-                <div class="scenario">【地王小王的煩惱】小王在台中市區有好幾塊土地，原本以為繳稅季會收到一大疊稅單，結果信箱竟然只有「一張」！請問這張稅單是真的把同縣市土地合併計算了嗎？</div>
+                <div class="scenario">小王在台中市有好幾塊土地，結果信箱竟然只有「一張」稅單。請問是真的合併計算了嗎？</div>
                 <div class="options">
-                    <label><input type="radio" name="q1" value="1"><span>是的，同縣市會合併成一張。</span></label>
-                    <label><input type="radio" name="q1" value="2"><span>不是，應該是稅務局漏寄了。</span></label>
+                    <label><input type="radio" name="q1" value="1"> <span>是的，同縣市會合併成一張。</span></label>
+                    <label><input type="radio" name="q1" value="2"> <span>不是，應該是稅務局漏寄了。</span></label>
                 </div>
             </div>
 
             <div class="question-group" data-correct="2">
                 <div class="question-title">第二題：誰是繳稅義務人？</div>
-                <div class="scenario">【誰收到稅單？】大明在 9 月 1 日剛買入一塊地並辦好登記。大明心想：「今年我才持有 4 個月，稅務機關應該會很貼心地自動把稅單拆成兩張，按持有月份分別寄給我與賣方吧？」</div>
+                <div class="scenario">大明 9 月 1 日買入土地，稅單會按持有月份拆成兩張寄給買賣雙方嗎？</div>
                 <div class="options">
-                    <label><input type="radio" name="q2" value="1"><span>會，政府很公平，會按持有比例拆帳。</span></label>
-                    <label><input type="radio" name="q2" value="2"><span>不會，稅單只會寄給一個人。</span></label>
+                    <label><input type="radio" name="q2" value="1"> <span>會，政府會按持有比例拆帳。</span></label>
+                    <label><input type="radio" name="q2" value="2"> <span>不會，稅單只會寄給一個人。</span></label>
                 </div>
             </div>
 
             <div class="question-group" data-correct="2">
                 <div class="question-title">第三題：自用住宅的小祕密</div>
-                <div class="scenario">【戶籍遷了沒？】我想申請地價稅 2‰ 的自用住宅優惠稅率。雖然我、老婆跟小孩都還沒把戶籍遷進去，但我人真的「天天住在裡面」，這樣也能核准適用嗎？</div>
+                <div class="scenario">雖然天天住在裡面，但「沒遷戶籍」也能核准適用自用住宅稅率嗎？</div>
                 <div class="options">
-                    <label><input type="radio" name="q3" value="1"><span>可以，有居住事實最重要。</span></label>
-                    <label><input type="radio" name="q3" value="2"><span>不行，沒遷戶籍就不符合條件。</span></label>
+                    <label><input type="radio" name="q3" value="1"> <span>可以，有居住事實最重要。</span></label>
+                    <label><input type="radio" name="q3" value="2"> <span>不行，沒遷戶籍就不符合條件。</span></label>
                 </div>
             </div>
 
             <div class="question-group" data-correct="1">
                 <div class="question-title">第四題：一生一次的優惠</div>
-                <div class="scenario">【一生一次的黃金機會】想用土地增值稅 10% 的優惠稅率省荷包嗎？其中一項嚴格的條件是：土地在出售前的「多久時間」內，不能有出租或供營業使用的情形？</div>
+                <div class="scenario">土地增值稅 10% 優惠，出售前「多久時間」內不能有出租或營業？</div>
                 <div class="options">
-                    <label><input type="radio" name="q4" value="1"><span>前 1 年內。</span></label>
-                    <label><input type="radio" name="q4" value="2"><span>前 5 年內。</span></label>
+                    <label><input type="radio" name="q4" value="1"> <span>前 1 年內。</span></label>
+                    <label><input type="radio" name="q4" value="2"> <span>前 5 年內。</span></label>
                 </div>
             </div>
 
             <div class="question-group" data-correct="1">
                 <div class="question-title">第五題：土增稅重購退稅</div>
-                <div class="scenario">【退稅款的追蹤期】小華買新房後成功申請了「重購退稅」，拿回一筆稅款。但要注意，這筆錢是有「保固管制期」的！如果在「5 年內」把戶籍遷走或土地改作其他用途，這筆錢會被依法追繳回去嗎？</div>
+                <div class="scenario">重購退稅有 5 年管制期，這期間遷走戶籍會被追繳稅款嗎？</div>
                 <div class="options">
-                    <label><input type="radio" name="q5" value="1"><span>會，會被抓到並追繳回來。</span></label>
-                    <label><input type="radio" name="q5" value="2"><span>不會，退還的錢就是我的了。</span></label>
+                    <label><input type="radio" name="q5" value="1"> <span>會，會被依法追繳回來。</span></label>
+                    <label><input type="radio" name="q5" value="2"> <span>不會，退還的錢就是我的。</span></label>
                 </div>
             </div>
 
-            <p class="error-message" id="error-msg">❌ 有題目答錯囉，請再檢查一下！</p>
-            <button type="button" class="submit-btn" onclick="checkAnswers()">提交稅務測驗</button>
+            <button type="button" class="submit-btn" onclick="checkAnswers()">提交測驗內容</button>
         </form>
     </div>
 
     <div id="result-screen">
-        <div class="success-icon">🏆</div>
-        <h1 style="color: var(--success-color);">恭喜全數答對！</h1>
-        
+        <div style="font-size: 4rem;">🏆</div>
+        <h1 style="color: #28a745;">測驗全對！</h1>
         <div class="success-box">
-            <p>請向工作人員出示此畫面</p>
-            <p>以領取小禮物🎁</p>
-            <p style="font-size: 0.9rem; margin-bottom: 5px;">您的專屬領獎序號</p>
+            <p>請出示此畫面領取小禮物</p>
             <div class="serial-number" id="serial-display">---</div>
-            <div class="timestamp" id="time-display"></div>
+            <div id="time-display" style="font-size: 0.8rem; color: #666;"></div>
         </div>
-        <p style="font-size: 0.8rem; color: #999; margin-top: 20px;">每人限領一次，送完為止。</p>
+        <button class="submit-btn" onclick="location.reload()" style="background:#666; font-size: 0.9rem; padding: 10px;">重新測驗</button>
     </div>
-
 </div>
 
 <script>
-    // 為所有選項加上點擊特效（樣式切換）
+    // 選項點擊效果
     document.querySelectorAll('.options label').forEach(label => {
         label.addEventListener('click', function() {
-            // 清除同一個問題組裡面的所有 .checked
             const group = this.closest('.options');
             group.querySelectorAll('label').forEach(l => l.classList.remove('checked'));
-            // 幫當前點擊的加上 .checked
             this.classList.add('checked');
         });
     });
 
-    // 檢查答案的主邏輯
     function checkAnswers() {
-        const form = document.getElementById('quiz-form');
         const questions = document.querySelectorAll('.question-group');
-        const errorMsg = document.getElementById('error-msg');
         let allCorrect = true;
+        let unanswered = false;
 
         questions.forEach((q, index) => {
             const correctValue = q.getAttribute('data-correct');
-            const selectedInput = form.querySelector(`input[name="q${index+1}"]:checked`);
+            const selected = q.querySelector('input[type="radio"]:checked');
 
-            if (selectedInput && selectedInput.value === correctValue) {
-                // 答對了
-                q.style.borderColor = "#eee"; // 恢復原色
-            } else {
-                // 答錯或未選
+            if (!selected) {
+                unanswered = true;
                 allCorrect = false;
-                q.style.borderColor = var(--error-color); // 標示錯誤（雖然 CSS 沒寫，但這邊可以加上）
+                q.style.borderColor = "#dc3545"; // 未填寫變紅框
+            } else if (selected.value !== correctValue) {
+                allCorrect = false;
+                q.style.borderColor = "#dc3545"; // 答錯變紅框
+            } else {
+                q.style.borderColor = "transparent"; // 答對恢復
             }
         });
 
+        if (unanswered) {
+            alert("還有題目沒寫完喔！");
+            return;
+        }
+
         if (allCorrect) {
-            // 全部答對，顯示序號畫面
-            showSuccessScreen();
+            showSuccess();
         } else {
-            // 有錯誤，顯示提示文字並滾動到頂部
-            errorMsg.style.display = "block";
+            document.getElementById('error-msg').style.display = "block";
             window.scrollTo(0, 0);
         }
     }
 
-    // 生成序號並切換畫面
-    function showSuccessScreen() {
-        // 1. 生成序號：活動代碼(115L) + 隨機代碼(4碼)
-        const activityCode = "115L"; // 115年 Land Tax
-        const randomPart = Math.random().toString(36).substring(2, 6).toUpperCase(); // 4碼隨機英數
-        const serial = `${activityCode}-${randomPart}`;
-        
-        // 2. 獲取當前時間
+    function showSuccess() {
+        const rand = Math.random().toString(36).substring(2, 7).toUpperCase();
         const now = new Date();
-        const timeString = now.getFullYear() + '/' + (now.getMonth()+1) + '/' + now.getDate() + ' ' + 
-                           now.getHours().toString().padStart(2, '0') + ':' + 
-                           now.getMinutes().toString().padStart(2, '0');
-
-        // 3. 填充資料
-        document.getElementById('serial-display').innerText = serial;
-        document.getElementById('time-display').innerText = "提交時間：" + timeString;
-
-        // 4. 切換畫面
+        const timeStr = now.getHours() + ":" + now.getMinutes().toString().padStart(2, '0');
+        
+        document.getElementById('serial-display').innerText = "TAX-" + rand;
+        document.getElementById('time-display').innerText = "完成時間：" + timeStr;
         document.getElementById('quiz-screen').style.display = "none";
         document.getElementById('result-screen').style.display = "block";
-        
-        // 可選：振動手機（如果支援）
-        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
     }
 </script>
 
